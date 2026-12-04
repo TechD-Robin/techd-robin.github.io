@@ -1,0 +1,16 @@
+/* KKB 色票（2026-12-03 Robin 定）：粉紅取自圖示的小豬、hero 底取自圖示背景的深紫灰、淺色 accent 取自書本深紅。只覆寫變數，不放版型 */
+[data-app="khookhoobook"] {
+  --accent: #F4B6C2;
+  --accent-hover: #F9CCD5;
+  --accent-soft: rgba(244, 182, 194, 0.16);
+  --accent-contrast: #1E1B22;
+  --hero-bg: #3B3548;
+}
+@media (prefers-color-scheme: light) {
+  [data-app="khookhoobook"] {
+    --accent: #A83048;
+    --accent-hover: #C23C58;
+    --accent-soft: rgba(168, 48, 72, 0.12);
+    --accent-contrast: #FFFFFF;
+  }
+}

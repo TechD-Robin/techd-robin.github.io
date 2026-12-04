@@ -256,6 +256,9 @@ p:last-child { margin-bottom: 0; }
 .phone-rail > * { flex: none; scroll-snap-align: start; }
 .phone-rail:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .phone-frame picture { display: block; width: 100%; height: 100%; }
+/* 只顯示截圖上半（showcase.json 的 "crop": "top"，SITE-30.2；例 QCC 詳情頁下半部空白）：外框變矮、圖貼頂，不改圖 */
+.phone-frame.is-crop-top { aspect-ratio: 9 / 10.5; }
+.phone-frame.is-crop-top img { object-position: top; }
 
 /* Mac 視窗外框（SITE-20）：圓角＋頂部標題列（三個圓點）＋陰影，變數與 .phone-frame 同一套。
    .mac-frame--native：截圖本身已帶 macOS 原生標題列時用，不再畫標題列，只留圓角／框線／陰影。 */
@@ -328,11 +331,27 @@ p:last-child { margin-bottom: 0; }
 .releases { padding: 8px 0 48px; max-width: 70ch; }
 .release { padding: 20px 0; border-top: 1px solid var(--border); }
 
-.showcase-features, .showcase-gallery, .showcase-privacy, .showcase-specs {
+.showcase-features, .showcase-gallery, .showcase-privacy, .showcase-specs, .showcase-pricing {
   padding: 40px 0;
   border-top: 1px solid var(--border);
 }
 .showcase-specs { padding-bottom: 56px; }
+.showcase-pricing { padding-bottom: 56px; max-width: 70ch; }
+
+/* ---------- 方案與價格頁（content/<app>/pricing_<lang>.md） ---------- */
+.pricing-doc { padding: 8px 0 56px; max-width: 76ch; }
+.pricing-doc h2 { margin-top: 2em; padding-top: 20px; border-top: 1px solid var(--border); color: var(--accent); }
+.pricing-doc h3 { font-size: 1.05rem; margin: 1.6em 0 0.4em; }
+.pricing-doc h3 + p { margin-top: 0; color: var(--text-muted); }
+.pricing-doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+.pricing-doc th, .pricing-doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.pricing-doc th { background: var(--surface); font-weight: 600; }
+.pricing-doc td:first-child { width: 42%; }
+.pricing-doc ul { padding-left: 1.2em; color: var(--text-muted); }
+@media (max-width: 600px) {
+  .pricing-doc table { font-size: 0.85rem; }
+  .pricing-doc th, .pricing-doc td { padding: 8px 6px; }
+}
 .feature {
   display: grid;
   gap: 24px;
