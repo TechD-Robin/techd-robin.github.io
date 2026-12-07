@@ -354,6 +354,9 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 600px) {
   .pricing-doc table { font-size: 0.85rem; }
   .pricing-doc th, .pricing-doc td { padding: 8px 6px; }
+  /* 手機（App 內嵌開這頁）：第一欄不固定寬，最右欄（完整版／完全版）不換行，免得被擠成一個字寬的直排（TASK-E-ad，Robin 2026-12-07 選②） */
+  .pricing-doc td:first-child { width: auto; }
+  .pricing-doc th:last-child, .pricing-doc td:last-child { white-space: nowrap; }
 }
 .feature {
   display: grid;
