@@ -348,6 +348,9 @@ p:last-child { margin-bottom: 0; }
 .pricing-doc th { background: var(--surface); font-weight: 600; }
 .pricing-doc td:first-child { width: 42%; }
 .pricing-doc ul { padding-left: 1.2em; color: var(--text-muted); }
+.pricing-doc ol { padding-left: 1.4em; color: var(--text-muted); }
+.pricing-doc ol li { margin: 0.35em 0; }
+.pricing-doc ol strong { color: var(--text); }
 @media (max-width: 600px) {
   .pricing-doc table { font-size: 0.85rem; }
   .pricing-doc th, .pricing-doc td { padding: 8px 6px; }
